@@ -87,10 +87,13 @@ const Index = () => {
             <a href="#features" className="hover:text-primary">Features</a>
             <a href="#pricing" className="hover:text-primary">Pricing</a>
             <a href="#faq" className="hover:text-primary">FAQ</a>
+            <a href="/auth" className="hover:text-primary">Sign in</a>
             <Button variant="premium" asChild>
               <a href="#demo">Book demo</a>
             </Button>
-            <Button variant="hero">Start free trial</Button>
+            <Button variant="hero" asChild>
+              <a href="/app">Open app</a>
+            </Button>
           </div>
         </nav>
       </header>
@@ -109,10 +112,14 @@ const Index = () => {
               <p className="text-lg md:text-xl text-muted-foreground mb-8">
                 Run your agency end-to-end: listings, leads, deals, scheduling, billing and analytics\u2014all in one secure, multi-tenant platform.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button variant="hero" size="lg">Start free trial</Button>
-                <Button variant="outline" size="lg">Explore features</Button>
-              </div>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Button variant="hero" size="lg" asChild>
+                    <a href="/app">Open app</a>
+                  </Button>
+                  <Button variant="outline" size="lg" asChild>
+                    <a href="#features">Explore features</a>
+                  </Button>
+                </div>
               <p className="mt-4 text-sm text-muted-foreground">No credit card required. Cancel anytime.</p>
             </div>
           </div>
