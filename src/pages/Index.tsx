@@ -106,7 +106,7 @@ const Index = () => {
           </div>
           <div className="container mx-auto py-20 md:py-28">
             <div className="max-w-3xl">
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 font-display animate-fade-in">
                 Global Real Estate CRM & Management SaaS
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-8">

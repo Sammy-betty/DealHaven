@@ -11,7 +11,7 @@ export default function Dashboard() {
   return (
     <>
       <Seo title="Dashboard | DealHaven CRM" description="Overview of your Real Estate CRM." canonicalPath="/app" />
-      <h1 className="text-2xl font-bold mb-4">Dashboard</h1>
+      <h1 className="text-2xl font-bold mb-4 font-display">Dashboard</h1>
       <Card>
         <CardHeader>
           <CardTitle>Welcome to your dashboard</CardTitle>
