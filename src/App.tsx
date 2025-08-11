@@ -18,6 +18,7 @@ import Finance from "@/pages/app/Finance";
 import Team from "@/pages/app/Team";
 import Reports from "@/pages/app/Reports";
 import Settings from "@/pages/app/Settings";
+import BrandUX from "@/pages/app/BrandUX";
 
 const queryClient = new QueryClient();
 
@@ -43,6 +44,7 @@ const App = () => (
               <Route path="finance" element={<Finance />} />
               <Route path="team" element={<Team />} />
               <Route path="reports" element={<Reports />} />
+              <Route path="brand-ux" element={<BrandUX />} />
               <Route path="settings" element={<Settings />} />
             </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

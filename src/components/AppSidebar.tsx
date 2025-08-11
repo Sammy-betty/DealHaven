@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { Home, Building2, Users, Handshake, Calendar as CalendarIcon, Banknote, UsersRound, BarChart3, Settings } from "lucide-react";
+import { Home, Building2, Users, Handshake, Calendar as CalendarIcon, Banknote, UsersRound, BarChart3, Settings, Palette } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -22,6 +22,7 @@ const items = [
   { title: "Finance", url: "/app/finance", icon: Banknote },
   { title: "Team", url: "/app/team", icon: UsersRound },
   { title: "Reports", url: "/app/reports", icon: BarChart3 },
+  { title: "Brand & UX", url: "/app/brand-ux", icon: Palette },
   { title: "Settings", url: "/app/settings", icon: Settings },
 ];
 
