@@ -9,6 +9,15 @@ import { AuthProvider } from "@/hooks/useAuth";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
+import { AppShellLayout } from "@/layouts/AppShell";
+import Properties from "@/pages/app/Properties";
+import Leads from "@/pages/app/Leads";
+import Deals from "@/pages/app/Deals";
+import Calendar from "@/pages/app/Calendar";
+import Finance from "@/pages/app/Finance";
+import Team from "@/pages/app/Team";
+import Reports from "@/pages/app/Reports";
+import Settings from "@/pages/app/Settings";
 
 const queryClient = new QueryClient();
 
@@ -22,7 +31,20 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
-            <Route path="/app" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+            <Route
+              path="/app/*"
+              element={<ProtectedRoute><AppShellLayout /></ProtectedRoute>}
+            >
+              <Route index element={<Dashboard />} />
+              <Route path="properties" element={<Properties />} />
+              <Route path="leads" element={<Leads />} />
+              <Route path="deals" element={<Deals />} />
+              <Route path="calendar" element={<Calendar />} />
+              <Route path="finance" element={<Finance />} />
+              <Route path="team" element={<Team />} />
+              <Route path="reports" element={<Reports />} />
+              <Route path="settings" element={<Settings />} />
+            </Route>
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
