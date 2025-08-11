@@ -1,5 +1,6 @@
 import { Seo } from "@/components/seo/Seo";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { DatePicker } from "@/components/forms/DatePicker";
 
 export default function Calendar() {
   return (
@@ -10,8 +11,12 @@ export default function Calendar() {
         <CardHeader>
           <CardTitle>Appointments</CardTitle>
         </CardHeader>
-        <CardContent className="text-muted-foreground">
-          View upcoming showings, tasks and events. Sync with Google/Outlook.
+        <CardContent>
+          <p className="text-muted-foreground mb-4">View upcoming showings, tasks and events. Sync with Google/Outlook.</p>
+          <div>
+            <p className="text-sm mb-2">Quick date picker</p>
+            <DatePicker />
+          </div>
         </CardContent>
       </Card>
     </>
