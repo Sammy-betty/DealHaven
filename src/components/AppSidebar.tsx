@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { Home, Building2, Users, Handshake, Calendar as CalendarIcon, Banknote, UsersRound, BarChart3, Settings, Palette } from "lucide-react";
+import { Home, Building2, Users, Handshake, Calendar as CalendarIcon, Banknote, UsersRound, BarChart3, Settings, Palette, MessageSquare, Bell, FileText, Shield } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -15,13 +15,18 @@ import {
 
 const items = [
   { title: "Dashboard", url: "/app", icon: Home },
-  { title: "Properties", url: "/app/properties", icon: Building2 },
+  { title: "Listings", url: "/app/listings", icon: Building2 },
   { title: "Leads", url: "/app/leads", icon: Users },
+  { title: "Clients", url: "/app/clients", icon: Users },
   { title: "Deals", url: "/app/deals", icon: Handshake },
-  { title: "Calendar", url: "/app/calendar", icon: CalendarIcon },
+  { title: "Scheduling", url: "/app/calendar", icon: CalendarIcon },
+  { title: "Documents", url: "/app/documents", icon: FileText },
   { title: "Finance", url: "/app/finance", icon: Banknote },
+  { title: "Messaging", url: "/app/messaging", icon: MessageSquare },
+  { title: "Notifications", url: "/app/notifications", icon: Bell },
+  { title: "Analytics", url: "/app/analytics", icon: BarChart3 },
   { title: "Team", url: "/app/team", icon: UsersRound },
-  { title: "Reports", url: "/app/reports", icon: BarChart3 },
+  { title: "Permissions", url: "/app/permissions", icon: Shield },
   { title: "Brand & UX", url: "/app/brand-ux", icon: Palette },
   { title: "Settings", url: "/app/settings", icon: Settings },
 ];
