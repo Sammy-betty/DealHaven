@@ -6591,9 +6591,26 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      apply_validation_triggers: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      calculate_commissions_for_deal: {
+        Args: { p_deal_id: string }
+        Returns: {
+          agent_id: string
+          agent_name: string
+          commission_amount: number
+          percentage: number
+        }[]
+      }
       check_user_purchase: {
         Args: { user_id_input: string; product_input: string }
         Returns: boolean
+      }
+      create_invoice_for_deal: {
+        Args: { p_deal_id: string }
+        Returns: string
       }
       create_return_and_movement: {
         Args: {
@@ -6605,6 +6622,15 @@ export type Database = {
           p_ref_id?: string
         }
         Returns: string
+      }
+      generate_report: {
+        Args: {
+          p_tenant_id: string
+          p_report_type: string
+          p_date_from: string
+          p_date_to: string
+        }
+        Returns: Json
       }
       get_current_user_role: {
         Args: Record<PropertyKey, never>
