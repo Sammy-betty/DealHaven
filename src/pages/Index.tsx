@@ -6,6 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Check, Building2, Users, Calendar, FileSignature, LineChart, Shield, CreditCard } from "lucide-react";
 import heroImage from "@/assets/hero-realestate-crm.jpg";
 import { toast } from "@/hooks/use-toast";
+import { SimpleLeadForm } from "@/components/forms/SimpleLeadForm";
 
 const Index = () => {
   // SEO
@@ -52,7 +53,8 @@ const Index = () => {
   }, []);
 
   // Simple lead form (frontend only)
-  const [lead, setLead] = useState({ name: "", email: "", agency: "" });
+  const [lead, setLead] = useState({ name: "", email: "", company: "", phone: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const onSubmitLead = (e: React.FormEvent) => {
     e.preventDefault();
     if (!lead.name || !lead.email) {
@@ -85,11 +87,12 @@ const Index = () => {
           </a>
           <div className="hidden md:flex items-center gap-6 text-sm">
             <a href="#features" className="hover:text-primary">Features</a>
+            <a href="/case-studies" className="hover:text-primary">Case Studies</a>
+            <a href="/blog" className="hover:text-primary">Blog</a>
             <a href="#pricing" className="hover:text-primary">Pricing</a>
-            <a href="#faq" className="hover:text-primary">FAQ</a>
             <a href="/auth" className="hover:text-primary">Sign in</a>
             <Button variant="premium" asChild>
-              <a href="#demo">Book demo</a>
+              <a href="/demo">Interactive demo</a>
             </Button>
             <Button variant="hero" asChild>
               <a href="/app">Open app</a>
@@ -209,14 +212,7 @@ const Index = () => {
               <CardTitle>Request a personalized demo</CardTitle>
             </CardHeader>
             <CardContent>
-              <form className="grid md:grid-cols-3 gap-4" onSubmit={onSubmitLead}>
-                <Input placeholder="Your name" value={lead.name} onChange={(e) => setLead({ ...lead, name: e.target.value })} />
-                <Input type="email" placeholder="Email" value={lead.email} onChange={(e) => setLead({ ...lead, email: e.target.value })} />
-                <Input placeholder="Agency (optional)" value={lead.agency} onChange={(e) => setLead({ ...lead, agency: e.target.value })} />
-                <div className="md:col-span-3">
-                  <Button variant="hero" size="lg">Send request</Button>
-                </div>
-              </form>
+              <SimpleLeadForm />
               <p className="text-xs text-muted-foreground mt-3">We use secure, compliant processes. No spam, unsubscribe anytime.</p>
             </CardContent>
           </Card>
@@ -249,8 +245,9 @@ const Index = () => {
           <p>© {new Date().getFullYear()} DealHaven Suite. All rights reserved.</p>
           <nav className="flex gap-4">
             <a href="#features" className="hover:text-primary">Features</a>
+            <a href="/case-studies" className="hover:text-primary">Case Studies</a>
+            <a href="/blog" className="hover:text-primary">Blog</a>
             <a href="#pricing" className="hover:text-primary">Pricing</a>
-            <a href="#faq" className="hover:text-primary">FAQ</a>
           </nav>
         </div>
       </footer>

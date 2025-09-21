@@ -1,180 +1,243 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Seo } from "@/components/seo/Seo";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { 
+  Palette, 
+  Users, 
+  Route, 
+  FileText,
+  Download,
+  Upload,
+  BarChart3,
+  Plus,
+  Share2,
+  Settings,
+  TrendingUp,
+  Clock,
+} from 'lucide-react';
+
+// Enhanced Components
+import { useBrand } from '@/hooks/useBrand';
+import { BrandStatsCards, BrandHealthOverview } from '@/components/brand/BrandStatsCards';
+import { BrandGuidelinesEnhanced } from '@/components/brand/BrandGuidelinesEnhanced';
+import { UserPersonasEnhanced } from '@/components/brand/UserPersonasEnhanced';
+import { UserJourneysEnhanced } from '@/components/brand/UserJourneysEnhanced';
+import { BrandAssetsManager } from '@/components/brand/BrandAssetsManager';
+import { BrandActivityFeed, BrandQuickActions } from '@/components/brand/BrandActivityFeed';
+import { BrandExportImport } from '@/components/brand/BrandExportImport';
+import { useAuth } from '@/hooks/useAuth';
+import { useRealtimeStore } from '@/stores/realtimeStore';
 
 export default function BrandUX() {
-  const personas = [
-    {
-      name: "Solo Realtor",
-      summary: "Operates independently with tight schedules; needs speed and simplicity.",
-      goals: [
-        "Capture and follow up on leads quickly",
-        "Manage showings and offers from mobile",
-        "Keep paperwork minimal and automated",
-      ],
-      pains: ["Context switching across tools", "Manual data entry", "Losing track of hot leads"],
-      keyActions: ["Add lead", "Schedule showing", "Generate offer package"],
-    },
-    {
-      name: "Team Lead",
-      summary: "Coordinates a small team; cares about pipeline visibility and accountability.",
-      goals: [
-        "See team performance and deal stages",
-        "Assign leads and standardize follow-ups",
-        "Coach with insights from activity reports",
-      ],
-      pains: ["No shared view of pipeline", "Inconsistent processes", "Hard to measure conversion"],
-      keyActions: ["Distribute leads", "Review pipeline", "Create playbooks"],
-    },
-    {
-      name: "Brokerage Admin",
-      summary: "Ensures compliance, branding, and smooth onboarding for agents.",
-      goals: [
-        "Standardize listing intake and docs",
-        "Maintain brand templates and assets",
-        "Monitor compliance and audit trails",
-      ],
-      pains: ["Out-of-date templates", "Missed compliance steps", "Fragmented storage"],
-      keyActions: ["Manage templates", "Approve docs", "Set checklists"],
-    },
-    {
-      name: "Finance Controller",
-      summary: "Oversees payments, commissions, and financial reporting.",
-      goals: [
-        "Accurate, timely payments and splits",
-        "Clear reconciliation and exports",
-        "Forecast revenue by pipeline stage",
-      ],
-      pains: ["Manual reconciliation", "Late or incorrect payouts", "Limited visibility into accruals"],
-      keyActions: ["Approve payouts", "Export to accounting", "Configure splits"],
-    },
-  ];
+  const { user } = useAuth();
+  const [activeTab, setActiveTab] = useState('overview');
+  const { emitEvent } = useRealtimeStore();
+  
+  const {
+    stats,
+    loading,
+    exportBrandData,
+  } = useBrand();
 
-  const journeys = [
-    {
-      id: "sales-pipeline",
-      title: "Lead → Client → Showing → Offer → Deal → Docs → Payments/Commissions",
-      stages: [
-        "Lead captured (web, import, referral)",
-        "Qualify and convert to client",
-        "Schedule and track showings",
-        "Draft and submit offer",
-        "Negotiate and mark as deal",
-        "Execute and store documents",
-        "Trigger payments and commission splits",
-      ],
-    },
-    {
-      id: "listing-intake",
-      title: "Listing Intake Workflow",
-      stages: [
-        "Seller intake + KYC",
-        "Property data and disclosures",
-        "Pricing strategy and comps",
-        "Media, signage, and marketing plan",
-        "Go live + feedback loop",
-        "Offer review and contract",
-      ],
-    },
-    {
-      id: "agency-onboarding",
-      title: "Agency Onboarding & Branding",
-      stages: [
-        "Invite team and set roles",
-        "Upload brand kit (logos, colors, templates)",
-        "Configure pipelines and stages",
-        "Connect calendars and email",
-        "Import contacts and listings",
-        "Publish playbooks and compliance checks",
-      ],
-    },
-  ];
+  // Handle tab changes with real-time tracking
+  const handleTabChange = (tab: string) => {
+    setActiveTab(tab);
+    emitEvent({
+      type: 'user_viewing',
+      data: {
+        module: 'brand',
+        section: tab,
+        user: user?.name || 'Unknown',
+        timestamp: new Date().toISOString(),
+      },
+    });
+  };
+
+  const handleQuickExport = async () => {
+    try {
+      await exportBrandData(['guidelines', 'personas', 'journeys']);
+    } catch (error) {
+      console.error('Quick export failed:', error);
+    }
+  };
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: "DealHaven CRM Brand & UX Personas and Journeys",
-    about: personas.map((p) => ({ "@type": "Audience", audienceType: p.name })),
-    articleSection: ["Personas", "User Journeys"],
+    "@type": "WebApplication",
+    name: "DealHaven Brand & UX Management",
+    description: "Comprehensive brand guidelines, user personas, customer journey mapping, and asset management system",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web Browser",
+    featureList: [
+      "Brand Guidelines Management",
+      "User Persona Creation",
+      "Customer Journey Mapping",
+      "Brand Asset Storage",
+      "Real-time Collaboration",
+      "Export & Import Tools"
+    ]
   };
 
   return (
     <>
       <Seo
-        title="Brand & UX Personas and Journeys | DealHaven CRM"
-        description="Foundational personas and core user journeys for DealHaven CRM."
-        canonicalPath="/app/brand-ux"
+        title="Brand & UX Management | DealHaven CRM"
+        description="Manage your brand guidelines, user personas, customer journey mapping, and brand assets in one comprehensive system with real-time collaboration."
+        canonicalPath="/app/brand"
         jsonLd={jsonLd}
       />
 
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold font-display">Brand & UX</h1>
-        <p className="text-muted-foreground mt-1">Foundations: personas and critical journeys.</p>
-      </header>
-
-      <main className="space-y-8">
-        <section aria-labelledby="personas">
-          <h2 id="personas" className="text-xl font-semibold mb-3">Personas</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {personas.map((p) => (
-              <Card key={p.name} className="h-full">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-base">{p.name}</CardTitle>
-                    <Badge variant="secondary">Primary</Badge>
-                  </div>
-                  <p className="text-sm text-muted-foreground">{p.summary}</p>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div>
-                    <h3 className="text-sm font-medium">Goals</h3>
-                    <ul className="mt-1 list-disc pl-5 text-sm text-muted-foreground">
-                      {p.goals.map((g) => (
-                        <li key={g}>{g}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-medium">Pain points</h3>
-                    <ul className="mt-1 list-disc pl-5 text-sm text-muted-foreground">
-                      {p.pains.map((g) => (
-                        <li key={g}>{g}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-medium">Key actions</h3>
-                    <ul className="mt-1 list-disc pl-5 text-sm text-muted-foreground">
-                      {p.keyActions.map((g) => (
-                        <li key={g}>{g}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+        className="flex-1 space-y-6 p-6"
+      >
+        {/* Header */}
+        <motion.div
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          className="flex items-center justify-between"
+        >
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">Brand & UX</h1>
+            <p className="text-muted-foreground">
+              Manage your brand guidelines, user personas, customer journey mapping, and brand assets
+            </p>
           </div>
-        </section>
+          
+          <motion.div
+            initial={{ x: 20, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="flex items-center gap-2"
+          >
+            <Button 
+              variant="outline" 
+              className="gap-2"
+              onClick={handleQuickExport}
+              disabled={loading}
+            >
+              <Download className="h-4 w-4" />
+              Quick Export
+            </Button>
+            <Button variant="outline" className="gap-2">
+              <Share2 className="h-4 w-4" />
+              Share Guidelines
+            </Button>
+            <Button className="gap-2">
+              <Plus className="h-4 w-4" />
+              New Asset
+            </Button>
+          </motion.div>
+        </motion.div>
 
-        <section aria-labelledby="journeys">
-          <h2 id="journeys" className="text-xl font-semibold mb-3">User Journeys</h2>
-          <Accordion type="single" collapsible className="w-full">
-            {journeys.map((j) => (
-              <AccordionItem key={j.id} value={j.id}>
-                <AccordionTrigger className="text-base font-medium">{j.title}</AccordionTrigger>
-                <AccordionContent>
-                  <ol className="list-decimal pl-6 space-y-1 text-sm text-muted-foreground">
-                    {j.stages.map((s, idx) => (
-                      <li key={idx}>{s}</li>
-                    ))}
-                  </ol>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </section>
-      </main>
+        {/* KPI Stats Cards */}
+        <BrandStatsCards stats={stats} />
+
+        {/* Main Content */}
+        <Tabs 
+          value={activeTab} 
+          onValueChange={handleTabChange} 
+          className="space-y-6"
+        >
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
+            <TabsList className="grid w-full grid-cols-4">
+              <TabsTrigger value="overview" className="gap-2">
+                <BarChart3 className="h-4 w-4" />
+                Overview
+              </TabsTrigger>
+              <TabsTrigger value="guidelines" className="gap-2">
+                <Palette className="h-4 w-4" />
+                Guidelines
+              </TabsTrigger>
+              <TabsTrigger value="personas" className="gap-2">
+                <Users className="h-4 w-4" />
+                Personas
+              </TabsTrigger>
+              <TabsTrigger value="journeys" className="gap-2">
+                <Route className="h-4 w-4" />
+                Journeys
+              </TabsTrigger>
+            </TabsList>
+          </motion.div>
+
+          {/* Overview Tab */}
+          <TabsContent value="overview" className="space-y-6">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="grid gap-6"
+            >
+              {/* Brand Health Overview */}
+              <BrandHealthOverview stats={stats} />
+
+              <div className="grid gap-6 md:grid-cols-3">
+                {/* Recent Activity */}
+                <div className="md:col-span-2">
+                  <BrandActivityFeed maxItems={8} showFilters={false} />
+                </div>
+
+                {/* Quick Actions */}
+                <div className="space-y-6">
+                  <BrandQuickActions />
+                  <BrandExportImport />
+                </div>
+              </div>
+
+              {/* Brand Assets Preview */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+              >
+                <BrandAssetsManager />
+              </motion.div>
+            </motion.div>
+          </TabsContent>
+
+          {/* Guidelines Tab */}
+          <TabsContent value="guidelines">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <BrandGuidelinesEnhanced />
+            </motion.div>
+          </TabsContent>
+
+          {/* Personas Tab */}
+          <TabsContent value="personas">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <UserPersonasEnhanced />
+            </motion.div>
+          </TabsContent>
+
+          {/* Journeys Tab */}
+          <TabsContent value="journeys">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <UserJourneysEnhanced />
+            </motion.div>
+          </TabsContent>
+        </Tabs>
+      </motion.div>
     </>
   );
 }

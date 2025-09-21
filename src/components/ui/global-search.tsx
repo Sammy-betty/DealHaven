@@ -1,6 +1,28 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Search, Calculator, Calendar, Settings, Users, Building2, Handshake, FileText, TrendingUp } from "lucide-react";
+import { 
+  Search, 
+  Calculator, 
+  Calendar, 
+  Settings, 
+  Users, 
+  Building2, 
+  Handshake, 
+  FileText, 
+  TrendingUp,
+  MessageSquare,
+  UserCheck,
+  BarChart3,
+  Bell,
+  Shield,
+  Palette,
+  UserCircle2,
+  DollarSign,
+  Plus,
+  Filter,
+  Download,
+  Archive
+} from "lucide-react";
 import {
   CommandDialog,
   CommandEmpty,
@@ -20,15 +42,24 @@ interface SearchResult {
   group: string;
 }
 
-export function GlobalSearch() {
-  const [open, setOpen] = useState(false);
+interface GlobalSearchProps {
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+export function GlobalSearch({ open: externalOpen, onOpenChange }: GlobalSearchProps = {}) {
+  const [internalOpen, setInternalOpen] = useState(false);
   const navigate = useNavigate();
+  
+  // Use external open state if provided, otherwise use internal
+  const open = externalOpen !== undefined ? externalOpen : internalOpen;
+  const setOpen = onOpenChange || setInternalOpen;
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
-        setOpen((open) => !open);
+        setOpen(!open);
       }
     };
 
@@ -42,7 +73,15 @@ export function GlobalSearch() {
   };
 
   const searchResults: SearchResult[] = [
-    // Navigation
+    // Navigation - Core Pages
+    {
+      id: "dashboard",
+      title: "Dashboard",
+      subtitle: "Overview and analytics",
+      icon: BarChart3,
+      action: () => navigate("/app"),
+      group: "Navigation"
+    },
     {
       id: "properties",
       title: "Properties",
@@ -57,6 +96,14 @@ export function GlobalSearch() {
       subtitle: "Manage prospects",
       icon: Users,
       action: () => navigate("/app/leads"),
+      group: "Navigation"
+    },
+    {
+      id: "clients",
+      title: "Clients",
+      subtitle: "Client management",
+      icon: UserCircle2,
+      action: () => navigate("/app/clients"),
       group: "Navigation"
     },
     {
@@ -76,11 +123,11 @@ export function GlobalSearch() {
       group: "Navigation"
     },
     {
-      id: "finance",
-      title: "Finance",
-      subtitle: "Invoices and commissions",
-      icon: TrendingUp,
-      action: () => navigate("/app/finance"),
+      id: "messages",
+      title: "Messages",
+      subtitle: "Communication hub",
+      icon: MessageSquare,
+      action: () => navigate("/app/messages"),
       group: "Navigation"
     },
     {
@@ -91,13 +138,45 @@ export function GlobalSearch() {
       action: () => navigate("/app/documents"),
       group: "Navigation"
     },
+    {
+      id: "finance",
+      title: "Finance",
+      subtitle: "Invoices and commissions",
+      icon: TrendingUp,
+      action: () => navigate("/app/finance"),
+      group: "Navigation"
+    },
+    {
+      id: "team",
+      title: "Team",
+      subtitle: "Team management",
+      icon: UserCheck,
+      action: () => navigate("/app/team"),
+      group: "Navigation"
+    },
+    {
+      id: "reports",
+      title: "Reports & Analytics",
+      subtitle: "Business insights",
+      icon: BarChart3,
+      action: () => navigate("/app/reports"),
+      group: "Navigation"
+    },
+    {
+      id: "notifications",
+      title: "Notifications",
+      subtitle: "Stay updated",
+      icon: Bell,
+      action: () => navigate("/app/notifications"),
+      group: "Navigation"
+    },
     
     // Quick Actions
     {
       id: "new-property",
       title: "Add New Property",
       subtitle: "Create a new listing",
-      icon: Building2,
+      icon: Plus,
       action: () => {
         navigate("/app/properties");
         // This would trigger a "new property" action
@@ -108,15 +187,48 @@ export function GlobalSearch() {
       id: "new-lead",
       title: "Add New Lead",
       subtitle: "Create a new prospect",
-      icon: Users,
+      icon: Plus,
       action: () => {
         navigate("/app/leads");
         // This would trigger a "new lead" action
       },
       group: "Quick Actions"
     },
+    {
+      id: "new-deal",
+      title: "Add New Deal",
+      subtitle: "Create a new deal",
+      icon: Plus,
+      action: () => {
+        navigate("/app/deals");
+        // This would trigger a "new deal" action
+      },
+      group: "Quick Actions"
+    },
+    {
+      id: "new-appointment",
+      title: "Schedule Appointment",
+      subtitle: "Book a new meeting",
+      icon: Calendar,
+      action: () => {
+        navigate("/app/calendar");
+        // This would trigger a "new appointment" action
+      },
+      group: "Quick Actions"
+    },
+    {
+      id: "export-data",
+      title: "Export Data",
+      subtitle: "Download reports",
+      icon: Download,
+      action: () => {
+        navigate("/app/reports");
+        // This would trigger an export action
+      },
+      group: "Quick Actions"
+    },
     
-    // Settings
+    // Settings & Admin
     {
       id: "settings",
       title: "Settings",
@@ -124,12 +236,28 @@ export function GlobalSearch() {
       icon: Settings,
       action: () => navigate("/app/settings"),
       group: "Settings"
+    },
+    {
+      id: "permissions",
+      title: "Permissions",
+      subtitle: "Manage user access",
+      icon: Shield,
+      action: () => navigate("/app/permissions"),
+      group: "Settings"
+    },
+    {
+      id: "brand-ux",
+      title: "Brand & UX",
+      subtitle: "Customize appearance",
+      icon: Palette,
+      action: () => navigate("/app/brand-ux"),
+      group: "Settings"
     }
   ];
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
-      <CommandInput placeholder="Search properties, leads, deals..." />
+      <CommandInput placeholder="Search pages, create records, or find settings..." />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
         

@@ -2,20 +2,112 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dealhaven-suite</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
-
-    <meta property="og:title" content="dealhaven-suite" />
-    <meta property="og:description" content="Lovable Generated Project" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    
+    <!-- Primary Meta Tags -->
+    <title>DealHaven Suite - Real Estate CRM & Management Platform</title>
+    <meta name="title" content="DealHaven Suite - Real Estate CRM & Management Platform" />
+    <meta name="description" content="Complete real estate management platform for agents and brokerages. Manage leads, properties, deals, clients, and documents in one powerful CRM system." />
+    <meta name="keywords" content="real estate CRM, property management, lead management, deal tracking, real estate software" />
+    <meta name="author" content="DealHaven" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Theme and App -->
+    <meta name="theme-color" content="#667eea" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="DealHaven Suite" />
+    
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta property="og:url" content="https://dealhaven-suite.com" />
+    <meta property="og:title" content="DealHaven Suite - Real Estate CRM & Management Platform" />
+    <meta property="og:description" content="Complete real estate management platform for agents and brokerages. Manage leads, properties, deals, clients, and documents in one powerful CRM system." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:site_name" content="DealHaven Suite" />
+    <meta property="og:locale" content="en_US" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" />
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://dealhaven-suite.com" />
+    <meta property="twitter:title" content="DealHaven Suite - Real Estate CRM & Management Platform" />
+    <meta property="twitter:description" content="Complete real estate management platform for agents and brokerages. Manage leads, properties, deals, clients, and documents in one powerful CRM system." />
+    <meta property="twitter:image" content="/og-image.png" />
+    <meta property="twitter:site" content="@dealhaven" />
+    <meta property="twitter:creator" content="@dealhaven" />
+    
+    <!-- Security -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' https:; connect-src 'self' https: wss: http://localhost:3001 ws://localhost:3001 http://localhost:8087; media-src 'self' https:;">
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://dealhaven-suite.com" />
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Critical fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
+    
+    <!-- Fallback font -->
+    <style>
+      html { font-family: system-ui, -apple-system, sans-serif; }
+    </style>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js');
+        });
+      }
+    </script>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "DealHaven Suite",
+      "description": "Complete real estate management platform for agents and brokerages",
+      "url": "https://dealhaven-suite.com",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web Browser",
+      "browserRequirements": "Requires JavaScript. Requires HTML5.",
+      "creator": {
+        "@type": "Organization",
+        "name": "DealHaven",
+        "url": "https://dealhaven-suite.com"
+      },
+      "featureList": [
+        "Lead Management",
+        "Property Listings",
+        "Deal Tracking", 
+        "Client Management",
+        "Document Management",
+        "Financial Reporting",
+        "Calendar Integration",
+        "Team Collaboration"
+      ]
+    }
+    </script>
   </head>
 
   <body>
